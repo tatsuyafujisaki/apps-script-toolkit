@@ -1,25 +1,25 @@
 function onOpen(): void {
-  SpreadsheetApp.getUi()
-    .createMenu('🚀')
-    .addItem('Download JSON', 'downloadMacTextReplacementsJson_')
-    .addToUi();
+	SpreadsheetApp.getUi()
+		.createMenu("🚀")
+		.addItem("Download JSON", "downloadMacTextReplacementsJson_")
+		.addToUi();
 }
 
 function downloadMacTextReplacementsJson_(
-  range = SpreadsheetApp.getActiveSheet().getDataRange(),
+	range = SpreadsheetApp.getActiveSheet().getDataRange(),
 ): void {
-  const json = range.getValues().map(([shortcut = '', phrase = '']) => ({
-    shortcut: String(shortcut),
-    phrase: String(phrase),
-  }));
+	const json = range.getValues().map(([shortcut = "", phrase = ""]) => ({
+		shortcut: String(shortcut),
+		phrase: String(phrase),
+	}));
 
-  const encodedData = Utilities.base64Encode(
-    JSON.stringify(json, null, 2),
-    Utilities.Charset.UTF_8,
-  );
+	const encodedData = Utilities.base64Encode(
+		JSON.stringify(json, null, 2),
+		Utilities.Charset.UTF_8,
+	);
 
-  const html = HtmlService.createHtmlOutput(
-    `
+	const html = HtmlService.createHtmlOutput(
+		`
     <script>
       Object.assign(document.createElement('a'), {
         download: 'Text Substitutions.json',
@@ -28,9 +28,9 @@ function downloadMacTextReplacementsJson_(
       google.script.host.close();
     </script>
   `,
-  )
-    .setWidth(1)
-    .setHeight(1);
+	)
+		.setWidth(1)
+		.setHeight(1);
 
-  SpreadsheetApp.getUi().showModalDialog(html, 'Downloading JSON ...');
+	SpreadsheetApp.getUi().showModalDialog(html, "Downloading JSON ...");
 }

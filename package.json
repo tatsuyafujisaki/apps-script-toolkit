@@ -1,8 +1,9 @@
 {
-  "devDependencies": {
-    "@types/google-apps-script": "latest",
-    "@types/node": "latest",
-    "typescript": "latest"
-  },
-  "private": true
+	"devDependencies": {
+		"@biomejs/biome": "latest",
+		"@types/google-apps-script": "latest",
+		"@types/node": "latest",
+		"typescript": "latest"
+	},
+	"private": true
 }
