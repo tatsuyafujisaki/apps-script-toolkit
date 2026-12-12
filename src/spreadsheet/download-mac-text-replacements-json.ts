@@ -6,9 +6,10 @@ function onOpen(): void {
 }
 
 function downloadMacTextReplacementsJson(
-	sheets = SpreadsheetApp.getActiveSpreadsheet().getSheets(),
+	spreadsheet = SpreadsheetApp.getActiveSpreadsheet(),
 ): void {
-	const json = sheets
+	const json = spreadsheet
+		.getSheets()
 		.flatMap((sheet) => sheet.getDataRange().getValues())
 		.map(([shortcut = "", phrase = ""]) => ({
 			shortcut: String(shortcut),

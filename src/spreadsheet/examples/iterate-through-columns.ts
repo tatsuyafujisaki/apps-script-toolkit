@@ -1,7 +1,7 @@
 function iterateThroughColumnsExample_(
-	range = SpreadsheetApp.getActiveSheet().getDataRange(),
+	sheet = SpreadsheetApp.getActiveSheet(),
 ): void {
-	const values = range.getValues();
+	const values = sheet.getDataRange().getValues();
 	const columnCount = values[0]?.length ?? 0;
 	for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
 		const column = values.map((row) => row[columnIndex]);

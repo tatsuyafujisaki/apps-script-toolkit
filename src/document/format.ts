@@ -1,5 +1,5 @@
-function formatLegalDocument(): void {
-	DocumentApp.getActiveDocument()
+function formatLegalDocument(document = DocumentApp.getActiveDocument()): void {
+	document
 		.setLanguage("ja")
 		.getBody()
 		.setMarginTop(convertMillimetersToPoints_(35))

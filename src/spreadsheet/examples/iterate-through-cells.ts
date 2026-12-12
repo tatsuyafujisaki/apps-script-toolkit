@@ -1,7 +1,7 @@
 function iterateThroughCellsExample_(
-	range = SpreadsheetApp.getActiveSheet().getDataRange(),
+	sheet = SpreadsheetApp.getActiveSheet(),
 ): void {
-	for (const row of range.getValues()) {
+	for (const row of sheet.getDataRange().getValues()) {
 		for (const cell of row) {
 			console.log(cell);
 		}
