@@ -1,3 +1,13 @@
+function onOpen(): void {
+	SpreadsheetApp.getUi()
+		.createMenu("📥")
+		.addItem(
+			"Download text replacements as JSON",
+			"downloadMacTextReplacementsJson",
+		)
+		.addToUi();
+}
+
 function downloadMacTextReplacementsJson(
 	spreadsheet = SpreadsheetApp.getActiveSpreadsheet(),
 ): void {
