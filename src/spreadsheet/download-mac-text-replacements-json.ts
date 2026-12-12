@@ -29,7 +29,7 @@ function downloadMacTextReplacementsJson(
 		`
     <script>
       Object.assign(document.createElement('a'), {
-        download: 'Text Substitutions.json',
+        download: 'Text Replacements.json',
         href: 'data:application/json;base64,${encodedData}',
       }).click();
       google.script.host.close();
