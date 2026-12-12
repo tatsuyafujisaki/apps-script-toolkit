@@ -1,0 +1,1 @@
+- Read https://developers.google.com/apps-script/guides/support/best-practices
