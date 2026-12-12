@@ -1,8 +1,9 @@
-function onOpen_(): void {
+function onOpen(): void {
 	SpreadsheetApp.getUi()
 		.createMenu("🚀")
 		.addItem("🎩 Alert!", "showAlert")
 		.addItem("🍞 Toast!", "showToast")
+		.addItem("📥 Download JSON", "downloadMacTextReplacementsJson")
 		.addToUi();
 }
 
