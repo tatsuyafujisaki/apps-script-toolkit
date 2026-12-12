@@ -1,23 +1,23 @@
 {
 	"$schema": "https://www.schemastore.org/tsconfig",
 	"compilerOptions": {
-		"module": "nodenext",
-		"moduleDetection": "legacy",
-		"lib": ["esnext"],
-		"types": ["google-apps-script"],
-		"rootDir": "src",
-		"outDir": "build",
-		"erasableSyntaxOnly": true,
 		"allowUnreachableCode": false,
 		"allowUnusedLabels": false,
+		"erasableSyntaxOnly": true,
 		"exactOptionalPropertyTypes": true,
+		"lib": ["esnext"],
+		"module": "nodenext",
+		"moduleDetection": "legacy",
 		"noFallthroughCasesInSwitch": true,
 		"noImplicitOverride": true,
 		"noImplicitReturns": true,
 		"noPropertyAccessFromIndexSignature": true,
 		"noUncheckedIndexedAccess": true,
 		"noUnusedLocals": true,
-		"noUnusedParameters": true
+		"noUnusedParameters": true,
+		"outDir": "build",
+		"rootDir": "src",
+		"types": ["google-apps-script"]
 	},
 	"include": ["src/**/*.ts"]
 }
