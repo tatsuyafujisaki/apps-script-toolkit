@@ -1,11 +1,9 @@
 function drawMonthCalendar_(
-	spreadsheet = SpreadsheetApp.getActiveSpreadsheet(),
+	year = new Date().getFullYear(),
+	month = new Date().getMonth() + 1 /* one-based */,
+	sheet = SpreadsheetApp.getActiveSheet(),
 ): void {
-	const year = 2050;
-	const month = 1;
-
-	spreadsheet.setSpreadsheetLocale("ja");
-	const sheet = SpreadsheetApp.getActiveSheet();
+	sheet.getParent().setSpreadsheetLocale("ja");
 	const header = ["日付", "開始時刻", "終了時刻", "備考"];
 	sheet.clear().getRange(1, 1, 1, header.length).setValues([header]);
 	sheet.setFrozenRows(1);
