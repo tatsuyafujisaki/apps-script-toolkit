@@ -6,12 +6,15 @@ function onOpen(): void {
 }
 
 function downloadMacTextReplacementsJson_(
-	range = SpreadsheetApp.getActiveSheet().getDataRange(),
+	sheets = SpreadsheetApp.getActiveSpreadsheet().getSheets(),
 ): void {
-	const json = range.getValues().map(([shortcut = "", phrase = ""]) => ({
-		shortcut: String(shortcut),
-		phrase: String(phrase),
-	}));
+	const json = sheets
+		.flatMap((sheet) => sheet.getDataRange().getValues())
+		.map(([shortcut = "", phrase = ""]) => ({
+			shortcut: String(shortcut),
+			phrase: String(phrase),
+		}))
+		.filter(({ shortcut, phrase }) => shortcut !== "" || phrase !== "");
 
 	const encodedData = Utilities.base64Encode(
 		JSON.stringify(json, null, 2),
