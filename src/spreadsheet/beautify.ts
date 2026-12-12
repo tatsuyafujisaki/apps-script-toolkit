@@ -27,7 +27,9 @@ function wrap_(sheet = SpreadsheetApp.getActiveSheet()): void {
 function autoResizeAllColumnsAndRows_(
 	sheet = SpreadsheetApp.getActiveSheet(),
 ): void {
-	sheet
-		.autoResizeColumns(1, sheet.getLastColumn())
-		.autoResizeRows(1, sheet.getLastRow());
+	const lastColumn = sheet.getLastColumn();
+	const lastRow = sheet.getLastRow();
+	if (lastColumn === 0 || lastRow === 0) return;
+
+	sheet.autoResizeColumns(1, lastColumn).autoResizeRows(1, lastRow);
 }
