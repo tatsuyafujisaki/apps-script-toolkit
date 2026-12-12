@@ -1,27 +1,11 @@
 function formatLegalDocument(): void {
-	const TOP_MARGIN_MILLIMETERS = 35;
-	const BOTTOM_MARGIN_MILLIMETERS = 27;
-	const LEFT_MARGIN_MILLIMETERS = 30;
-	const RIGHT_MARGIN_MILLIMETERS = 15;
-
-	const TOP_MARGIN_POINTS = convertMillimetersToPoints_(TOP_MARGIN_MILLIMETERS);
-	const BOTTOM_MARGIN_POINTS = convertMillimetersToPoints_(
-		BOTTOM_MARGIN_MILLIMETERS,
-	);
-	const LEFT_MARGIN_POINTS = convertMillimetersToPoints_(
-		LEFT_MARGIN_MILLIMETERS,
-	);
-	const RIGHT_MARGIN_POINTS = convertMillimetersToPoints_(
-		RIGHT_MARGIN_MILLIMETERS,
-	);
-
 	DocumentApp.getActiveDocument()
 		.setLanguage("ja")
 		.getBody()
-		.setMarginTop(TOP_MARGIN_POINTS)
-		.setMarginBottom(BOTTOM_MARGIN_POINTS)
-		.setMarginLeft(LEFT_MARGIN_POINTS)
-		.setMarginRight(RIGHT_MARGIN_POINTS)
+		.setMarginTop(convertMillimetersToPoints_(35))
+		.setMarginBottom(convertMillimetersToPoints_(27))
+		.setMarginLeft(convertMillimetersToPoints_(30))
+		.setMarginRight(convertMillimetersToPoints_(15))
 		.editAsText()
 		.setFontFamily("Sawarabi Mincho")
 		.setFontSize(12);
