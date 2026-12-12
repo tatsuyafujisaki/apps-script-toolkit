@@ -1,16 +1,16 @@
 function onOpen_(): void {
 	SpreadsheetApp.getUi()
 		.createMenu("🚀")
-		.addItem("🎩 Alert!", "alert_")
-		.addItem("🍞 Toast!", "toast_")
+		.addItem("🎩 Alert!", "showAlert")
+		.addItem("🍞 Toast!", "showToast")
 		.addToUi();
 }
 
-function alert_(message = "🔔"): void {
+function showAlert(message = "🔔"): void {
 	SpreadsheetApp.getUi().alert(message);
 }
 
-function toast_(
+function showToast(
 	message = "🍞",
 	spreadsheet = SpreadsheetApp.getActiveSpreadsheet(),
 ): void {

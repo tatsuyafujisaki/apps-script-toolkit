@@ -1,11 +1,11 @@
 function onOpen(): void {
 	SpreadsheetApp.getUi()
 		.createMenu("🚀")
-		.addItem("Download JSON", "downloadMacTextReplacementsJson_")
+		.addItem("Download JSON", "downloadMacTextReplacementsJson")
 		.addToUi();
 }
 
-function downloadMacTextReplacementsJson_(
+function downloadMacTextReplacementsJson(
 	sheets = SpreadsheetApp.getActiveSpreadsheet().getSheets(),
 ): void {
 	const json = sheets
