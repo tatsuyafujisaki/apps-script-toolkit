@@ -18,7 +18,7 @@ function logFormulaToBePastedOnConsolidatedSheet(
 	const sortableSheetNames = spreadsheet
 		.getSheets()
 		.slice(LEFTMOST_FIXED_SHEET_COUNT)
-		.map((sheet) => sheet.getName().replace(/'/g, "''"));
+		.map((sheet) => sheet.getName().replaceAll("'", "''"));
 
 	const formula = `=SORT({${sortableSheetNames.map((name) => `'${name}'!A$2:E`).join(";")}})`;
 	console.log(formula);
