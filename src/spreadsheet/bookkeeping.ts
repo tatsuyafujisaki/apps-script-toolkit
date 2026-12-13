@@ -15,11 +15,11 @@ function sortSheets(spreadsheet = SpreadsheetApp.getActiveSpreadsheet()): void {
 function logFormulaToBePastedOnConsolidatedSheet(
 	spreadsheet = SpreadsheetApp.getActiveSpreadsheet(),
 ): void {
-	const sortableSheetNames = spreadsheet
+	const sheetRanges = spreadsheet
 		.getSheets()
 		.slice(LEFTMOST_FIXED_SHEET_COUNT)
-		.map((sheet) => sheet.getName().replaceAll("'", "''"));
+		.map((sheet) => `'${sheet.getName().replaceAll("'", "''")}'!A$2:E`);
 
-	const formula = `=SORT({${sortableSheetNames.map((name) => `'${name}'!A$2:E`).join(";")}})`;
+	const formula = `=SORT({${sheetRanges.join(";")}})`;
 	console.log(formula);
 }
