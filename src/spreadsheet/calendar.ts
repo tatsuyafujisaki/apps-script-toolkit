@@ -9,8 +9,13 @@ function drawMonthCalendar_(
 	sheet.setFrozenRows(1);
 
 	fillDaysInColumnA_(year, month, sheet);
-	colorSaturdayRowsInBlue_(sheet);
-	colorSundayRowsInRed_(sheet);
+	addConditionalFormatRules_(
+		[
+			{ formula: "=WEEKDAY($A2)=7", color: "#C9DAF8" }, // Saturday rows in blue
+			{ formula: "=WEEKDAY($A2)=1", color: "#F4CCCC" }, // Sunday rows in red
+		],
+		sheet,
+	);
 
 	sheet.autoResizeColumns(1, sheet.getLastColumn());
 }
@@ -30,14 +35,4 @@ function fillDaysInColumnA_(
 		.getRange(2 /* excludes header row */, 1, dates.length, 1)
 		.setValues(dates)
 		.setNumberFormat("yyyy年m月d日(ddd)");
-}
-
-function colorSaturdayRowsInBlue_(
-	sheet = SpreadsheetApp.getActiveSheet(),
-): void {
-	addConditionalFormatRule_("=WEEKDAY($A2)=7", "#C9DAF8", sheet);
-}
-
-function colorSundayRowsInRed_(sheet = SpreadsheetApp.getActiveSheet()): void {
-	addConditionalFormatRule_("=WEEKDAY($A2)=1", "#F4CCCC", sheet);
 }

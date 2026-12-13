@@ -1,15 +1,16 @@
-function addConditionalFormatRule_(
-	formula: string,
-	color: string,
+function addConditionalFormatRules_(
+	rules: { formula: string; color: string }[],
 	sheet = SpreadsheetApp.getActiveSheet(),
 ): void {
-	const rules = sheet.getConditionalFormatRules();
-	rules.push(
-		SpreadsheetApp.newConditionalFormatRule()
-			.setRanges([getRangeWithoutHeader_(sheet)])
-			.whenFormulaSatisfied(formula)
-			.setBackground(color)
-			.build(),
-	);
-	sheet.setConditionalFormatRules(rules);
+	const ranges = [getRangeWithoutHeader_(sheet)];
+	sheet.setConditionalFormatRules([
+		...sheet.getConditionalFormatRules(),
+		...rules.map(({ formula, color }) =>
+			SpreadsheetApp.newConditionalFormatRule()
+				.setRanges(ranges)
+				.whenFormulaSatisfied(formula)
+				.setBackground(color)
+				.build(),
+		),
+	]);
 }
