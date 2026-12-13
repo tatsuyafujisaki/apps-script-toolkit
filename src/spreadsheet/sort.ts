@@ -8,5 +8,5 @@ function sortSheetByColumns_(
 
 	sheet
 		.getRange(firstRow, 1, rowCount, sheet.getLastColumn())
-		.sort(columnPositions.map((column) => ({ column, ascending: true })));
+		.sort(columnPositions);
 }
