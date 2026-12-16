@@ -5,6 +5,7 @@ function drawMonthCalendar_(
 ): void {
 	sheet.getParent().setSpreadsheetLocale("ja");
 	const header = ["日付", "開始時刻", "終了時刻", "備考"];
+	sheet.clearConditionalFormatRules();
 	sheet.clear().getRange(1, 1, 1, header.length).setValues([header]);
 	sheet.setFrozenRows(1);
 
