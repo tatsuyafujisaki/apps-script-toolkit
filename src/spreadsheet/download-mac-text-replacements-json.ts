@@ -13,11 +13,8 @@ function downloadMacTextReplacementsJson(
 ): void {
 	const json = spreadsheet
 		.getSheets()
-		.flatMap((sheet) => sheet.getDataRange().getValues())
-		.map(([shortcut = "", phrase = ""]) => ({
-			shortcut: String(shortcut),
-			phrase: String(phrase),
-		}))
+		.flatMap((sheet) => sheet.getDataRange().getDisplayValues())
+		.map(([shortcut = "", phrase = ""]) => ({ shortcut, phrase }))
 		.filter(({ shortcut, phrase }) => shortcut !== "" || phrase !== "");
 
 	const encodedData = Utilities.base64Encode(
