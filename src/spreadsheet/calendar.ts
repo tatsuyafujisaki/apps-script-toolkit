@@ -1,15 +1,19 @@
 function drawMonthCalendar_(
-	year = new Date().getFullYear(),
-	month = new Date().getMonth() + 1 /* one-based */,
+	year?: number,
+	month?: number /* one-based */,
 	sheet = SpreadsheetApp.getActiveSheet(),
 ): void {
+	const now = new Date();
+	const targetYear = year ?? now.getFullYear();
+	const targetMonth = month ?? now.getMonth() + 1;
+
 	sheet.getParent().setSpreadsheetLocale("ja");
 	const header = ["日付", "開始時刻", "終了時刻", "備考"];
 	sheet.clearConditionalFormatRules();
 	sheet.clear().getRange(1, 1, 1, header.length).setValues([header]);
 	sheet.setFrozenRows(1);
 
-	fillDaysInColumnA_(year, month, sheet);
+	fillDaysInColumnA_(targetYear, targetMonth, sheet);
 	addConditionalFormatRules_(
 		[
 			{ formula: "=WEEKDAY($A2)=7", color: "#C9DAF8" }, // Saturday rows in blue
